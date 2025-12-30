@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afrilex Kenya | Client Workspace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. CORE THEME & VARIABLES --- */
+        :root {
+            --bg-deep: #0f172a;        /* Midnight Blue */
+            --bg-card: #1e293b;        /* Slate Blue */
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --gold: #fbbf24;           /* Afrilex Brand Gold */
+            --gold-hover: #d97706;
+            --orange: #f97316;         /* Alerts */
+            --border: #334155;
+            --input-bg: #0f172a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* --- 2. AUTHENTICATION SCREENS (Login/Register) --- */
+        .auth-container {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            background-color: var(--bg-deep);
+            transition: transform 0.5s ease-in-out;
+        }
+
+        /* Left Side: Creative Visuals */
+        .auth-visual {
+            flex: 1;
+            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.9)), 
+                        url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80'); /* Camera/Mountain bg */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem;
+        }
+
+        .auth-visual h1 { font-size: 3rem; font-weight: 700; color: var(--gold); margin-bottom: 1rem; }
+        .auth-visual p { font-size: 1.2rem; color: var(--text-muted); max-width: 80%; line-height: 1.6; }
+
+        /* Right Side: Forms */
+        .auth-forms {
+            width: 500px;
+            background-color: var(--bg-card);
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-left: 1px solid var(--border);
+            position: relative;
+        }
+
+        /* Tabs (Login vs Register) */
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1rem;
+            padding: 1rem 2rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active {
+            color: var(--gold);
+            border-bottom: 2px solid var(--gold);
+            margin-bottom: -2px;
+        }
+
+        /* Inputs */
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { display: block; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+        
+        .form-input, .form-select {
+            width: 100%;
+            padding: 0.9rem;
+            background-color: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .form-input:focus { border-color: var(--gold); outline: none; }
+
+        .btn-full {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--gold);
+            color: #000;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: transform 0.2s;
+        }
+
+        .btn-full:hover { background-color: var(--gold-hover); transform: translateY(-2px); }
+
+        /* Toggle Forms Logic */
+        .form-box { display: none; animation: fadeIn 0.4s ease; }
+        .form-box.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- 3. DASHBOARD (Initially Hidden) --- */
+        .dashboard-container {
+            display: none; /* Hidden until login */
+            min-height: 100vh;
+            display: flex; /* Will be toggled by JS */
+        }
+
+        .sidebar {
+            width: 260px;
+            background-color: #0b1120;
+            padding: 2rem;
+            position: fixed;
+            height: 100%;
+            border-right: 1px solid var(--border);
+            z-index: 100;
+            transition: transform 0.3s;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            padding: 2rem;
+            width: 100%;
+        }
+
+        .dash-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 900px) {
+            .auth-visual { display: none; } /* Hide image on mobile */
+            .auth-forms { width: 100%; }
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-left: 0; }
+        }
+
+        /* --- UTILITIES --- */
+        .brand-logo { font-size: 1.5rem; font-weight: bold; color: var(--gold); margin-bottom: 2rem; display: flex; align-items: center; gap: 10px; }
+        .nav-link { display: flex; align-items: center; gap: 1rem; padding: 0.8rem; color: var(--text-muted); text-decoration: none; border-radius: 8px; margin-bottom: 0.5rem; transition: 0.2s; }
+        .nav-link:hover, .nav-link.active { background: rgba(251, 191, 36, 0.1); color: var(--gold); }
+        .badge { background: var(--orange); color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; margin-left: auto; }
+
+    </style>
+</head>
+<body>
+
+    <div class="auth-container" id="authScreen">
+        
+        <div class="auth-visual">
+            <h1>Capture. Create. Control.</h1>
+            <p>Welcome to the Afrilex Client Workspace. Manage your shoots, download assets, and track your academy progress in one secure hub.</p>
+        </div>
+
+        <div class="auth-forms">
+            <div class="brand-logo"><i class="fa-solid fa-camera"></i> AFRILEX KENYA</div>
+            
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+                <button class="tab-btn" onclick="switchTab('register')">Create Account</button>
+            </div>
+
+            <div id="loginForm" class="form-box active">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" class="form-input" placeholder="client@example.com" value="demo@afrilex.co.ke">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" class="form-input" placeholder="••••••••" value="password123">
+                </div>
+                <button class="btn-full" onclick="simulateLogin()">Access Dashboard</button>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted); text-align: center;">
+                    Forgot Password?
+                </p>
+            </div>
+
+            <div id="registerForm" class="form-box">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" class="form-input" placeholder="John Mwangi">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" class="form-input" placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Phone (M-Pesa Number)</label>
+                    <input type="tel" class="form-input" placeholder="07XX XXX XXX">
+                </div>
+                <div class="form-group">
+                    <label>I am interested in:</label>
+                    <select class="form-select">
+                        <option>Photography/Videography Services</option>
+                        <option>Afrilex Academy (Student)</option>
+                        <option>Corporate Branding</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Create Password</label>
+                    <input type="password" class="form-input" placeholder="••••••••">
+                </div>
+                <button class="btn-full" onclick="simulateRegister()">Create Account</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-container" id="dashboardScreen" style="display: none;">
+        
+        <nav class="sidebar" id="sidebar">
+            <div class="brand-logo"><i class="fa-solid fa-camera"></i> AFRILEX</div>
+            <a href="#" class="nav-link active"><i class="fa-solid fa-grid-2"></i> Dashboard</a>
+            <a href="#" class="nav-link"><i class="fa-solid fa-folder"></i> Projects <span class="badge">1 Active</span></a>
+            <a href="#" class="nav-link"><i class="fa-solid fa-images"></i> Gallery</a>
+            <a href="#" class="nav-link"><i class="fa-solid fa-graduation-cap"></i> Academy</a>
+            <a href="#" class="nav-link"><i class="fa-solid fa-file-invoice"></i> Invoices</a>
+            
+            <div style="position: absolute; bottom: 2rem;">
+                <a href="#" class="nav-link" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 2rem;">
+                <button onclick="toggleSidebar()" style="background:none; border:none; color:white; font-size: 1.5rem; cursor: pointer;" class="mobile-only"><i class="fa-solid fa-bars"></i></button>
+                <h2>Karibu, <span style="color: var(--gold);">John</span></h2>
+                <div style="width: 40px; height: 40px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: black; font-weight: bold;">JM</div>
+            </div>
+
+            <div class="dash-card" style="background: linear-gradient(to right, #1e293b, #0f172a); border-left: 4px solid var(--gold);">
+                <h3><i class="fa-solid fa-circle-check" style="color: var(--gold);"></i> Account Created Successfully</h3>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">Your dashboard is active. You can now view your pending quotes or access the Academy portal.</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                <div class="dash-card">
+                    <h4 style="margin-bottom: 1rem;">Active Project</h4>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 1.2rem; font-weight: 600;">Wedding Shoot</span>
+                        <span style="background: rgba(251, 191, 36, 0.2); color: var(--gold); padding: 5px 10px; border-radius: 20px; font-size: 0.8rem;">Editing Phase</span>
+                    </div>
+                    <div style="width: 100%; background: #334155; height: 6px; border-radius: 3px; margin-top: 1rem;">
+                        <div style="width: 60%; background: var(--gold); height: 100%; border-radius: 3px;"></div>
+                    </div>
+                </div>
+
+                <div class="dash-card">
+                    <h4 style="margin-bottom: 1rem;">Quick Actions</h4>
+                    <button style="width: 100%; padding: 0.8rem; background: transparent; border: 1px solid var(--border); color: white; border-radius: 6px; margin-bottom: 0.5rem; text-align: left; cursor: pointer;">
+                        <i class="fa-solid fa-upload" style="margin-right: 10px;"></i> Upload Brief
+                    </button>
+                    <button style="width: 100%; padding: 0.8rem; background: transparent; border: 1px solid var(--border); color: white; border-radius: 6px; text-align: left; cursor: pointer;">
+                        <i class="fa-solid fa-message" style="margin-right: 10px;"></i> Message Admin
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // 1. Tab Switching Logic (Login vs Register)
+        function switchTab(tabName) {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const buttons = document.querySelectorAll('.tab-btn');
+
+            if(tabName === 'login') {
+                loginForm.classList.add('active');
+                registerForm.classList.remove('active');
+                buttons[0].classList.add('active');
+                buttons[1].classList.remove('active');
+            } else {
+                loginForm.classList.remove('active');
+                registerForm.classList.add('active');
+                buttons[0].classList.remove('active');
+                buttons[1].classList.add('active');
+            }
+        }
+
+        // 2. Login Simulation
+        function simulateLogin() {
+            const authScreen = document.getElementById('authScreen');
+            const dashboardScreen = document.getElementById('dashboardScreen');
+            const emailInput = document.querySelector('#loginForm input[type="email"]');
+            
+            // Simple validation
+            if(emailInput.value.length < 3) {
+                alert("Please enter a valid email.");
+                return;
+            }
+
+            // Animation Effect
+            authScreen.style.transform = "translateY(-100%)";
+            
+            setTimeout(() => {
+                authScreen.style.display = "none";
+                dashboardScreen.style.display = "flex";
+            }, 500);
+        }
+
+        // 3. Register Simulation
+        function simulateRegister() {
+            // Get selected service to customize experience
+            const service = document.querySelector('.form-select').value;
+            alert("Account created for " + service + "! Redirecting to dashboard...");
+            simulateLogin(); // Reuse login transition
+        }
+
+        // 4. Mobile Sidebar Toggle
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('open');
+        }
+
+        // 5. Logout
+        function logout() {
+            if(confirm("Are you sure you want to logout?")) {
+                location.reload(); // Reloads page to reset state
+            }
+        }
+    </script>
+
+</body>
+</html>

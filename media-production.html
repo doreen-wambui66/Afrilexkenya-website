@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afrilex Kenya | Cinematic Media Production</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- [1] DESIGN SYSTEM & VARIABLES --- */
+        :root {
+            /* Brand Palette - Deep & Rich */
+            --navy-dark: #021a33;      /* Deep Midnight Blue */
+            --navy-light: #0d3b66;     /* Lighter Blue */
+            --gold: #FFD700;           /* Luxury Gold */
+            --orange: #ff6b35;         /* Vibrant Orange */
+            --sand: #f4f1ea;           /* Warm Off-White */
+            --white: #ffffff;
+            
+            /* Typography */
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Manrope', sans-serif;
+            
+            /* Effects */
+            --shadow-soft: 0 20px 40px rgba(0,0,0,0.08);
+            --shadow-hard: 0 10px 30px rgba(0,26,51,0.3);
+            --gradient-primary: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-light) 100%);
+            --gradient-accent: linear-gradient(135deg, #FFD700 0%, #ff6b35 100%);
+            
+            --curve: 16px; /* Rounded corners */
+        }
+
+        /* --- [2] RESET & BASE --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: var(--font-body);
+            color: var(--navy-dark);
+            background-color: var(--sand);
+            overflow-x: hidden; /* Prevent horizontal scroll from animations */
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height: 1.1; }
+        p { opacity: 0.85; font-size: 1.05rem; }
+        a { text-decoration: none; color: inherit; transition: 0.3s ease; }
+        img { width: 100%; height: auto; display: block; border-radius: var(--curve); }
+
+        /* --- [3] UTILITIES --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; }
+        .text-gold { color: var(--gold); }
+        .text-orange { color: var(--orange); }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 16px 36px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-accent);
+            color: var(--navy-dark);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+        }
+        .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 15px 25px rgba(255, 107, 53, 0.5); }
+
+        .btn-glass {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: var(--white);
+        }
+        .btn-glass:hover { background: var(--white); color: var(--navy-dark); }
+
+        /* --- [4] NAVIGATION --- */
+        nav {
+            position: absolute;
+            top: 0; left: 0; width: 100%;
+            padding: 30px 0;
+            z-index: 100;
+        }
+        .nav-inner { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; color: var(--white); }
+        .logo span { color: var(--gold); }
+        
+        .nav-links { display: flex; gap: 40px; list-style: none; }
+        .nav-links a { color: rgba(255,255,255,0.8); font-size: 0.9rem; font-weight: 500; letter-spacing: 1px; }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-cta { padding: 10px 24px; background: var(--white); color: var(--navy-dark) !important; border-radius: 30px; font-weight: 700 !important; }
+
+        /* --- [5] HERO SECTION (CINEMATIC) --- */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            background: url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top, var(--navy-dark) 10%, rgba(2,26,51,0.6) 100%);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            color: var(--white);
+        }
+        .hero h1 {
+            font-size: 4rem; /* Big Typography */
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+        .hero h1 i { font-family: var(--font-display); font-weight: 400; color: var(--gold); }
+        .hero p {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.8);
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+        }
+        .scroll-indicator {
+            position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: rgba(255,255,255,0.5);
+            font-size: 1.5rem;
+        }
+
+        /* --- [6] SERVICES GRID (DARK MODE) --- */
+        .section-dark { background-color: var(--navy-dark); color: var(--white); padding: 100px 0; }
+        
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-header h2 { font-size: 3rem; margin-bottom: 15px; }
+        .section-header .line { width: 60px; height: 3px; background: var(--gradient-accent); margin: 0 auto; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 40px 30px;
+            border-radius: var(--curve);
+            transition: 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-10px);
+            border-color: rgba(255,215,0,0.3);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .service-card h3 { font-size: 1.5rem; margin-bottom: 15px; font-family: var(--font-body); font-weight: 600; }
+        .service-card p { font-size: 0.95rem; opacity: 0.6; }
+
+        /* --- [7] ZIG-ZAG LAYOUT (EDITORIAL STYLE) --- */
+        .feature-section { padding: 120px 0; overflow: hidden; }
+        
+        .zigzag-wrapper {
+            display: flex;
+            align-items: center;
+            margin-bottom: 150px; /* Space between items */
+            position: relative;
+        }
+        .zigzag-wrapper:last-child { margin-bottom: 0; }
+
+        .zigzag-image {
+            flex: 1.2;
+            position: relative;
+        }
+        .zigzag-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            box-shadow: var(--shadow-hard);
+            /* Creative Touch: Image Reveal Animation setup (simplified) */
+            transition: transform 0.5s ease;
+        }
+        .zigzag-image::before {
+            /* Decorative pattern behind image */
+            content: '';
+            position: absolute;
+            top: -20px; left: -20px;
+            width: 100%; height: 100%;
+            border: 2px solid var(--gold);
+            border-radius: var(--curve);
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        .zigzag-content {
+            flex: 1;
+            background: var(--white);
+            padding: 60px;
+            border-radius: var(--curve);
+            box-shadow: var(--shadow-soft);
+            z-index: 10;
+            /* THE OVERLAP MAGIC */
+            margin-left: -80px; 
+            margin-top: 50px;
+        }
+
+        .zigzag-wrapper.reverse { flex-direction: row-reverse; }
+        .zigzag-wrapper.reverse .zigzag-content { margin-left: 0; margin-right: -80px; }
+        .zigzag-wrapper.reverse .zigzag-image::before { left: auto; right: -20px; border-color: var(--orange); }
+
+        .feature-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 10px;
+            display: block;
+        }
+        .feature-title { font-size: 2.5rem; margin-bottom: 20px; color: var(--navy-dark); }
+        .feature-desc { color: #555; margin-bottom: 30px; }
+        
+        .feature-tags { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; }
+        .tag { padding: 5px 15px; background: #f0f0f0; border-radius: 20px; font-size: 0.8rem; font-weight: 600; color: #666; }
+
+        /* Video Play Button */
+        .play-btn {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 80px; height: 80px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(5px);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--white); font-size: 2rem;
+            border: 1px solid rgba(255,255,255,0.5);
+            cursor: pointer; transition: 0.3s;
+        }
+        .play-btn:hover { background: var(--white); color: var(--navy-dark); transform: translate(-50%, -50%) scale(1.1); }
+
+        /* --- [8] PROCESS STRIP --- */
+        .process-strip {
+            background: var(--navy-light);
+            padding: 80px 0;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        /* Abstract African Pattern Overlay */
+        .pattern-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(circle at 20% 50%, rgba(255,215,0,0.05) 0%, transparent 20%), 
+                              radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.05) 0%, transparent 20%);
+            pointer-events: none;
+        }
+        
+        .steps-container {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            position: relative;
+        }
+        .step { position: relative; z-index: 2; padding: 0 20px; }
+        .step-num {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            color: rgba(255,255,255,0.1);
+            font-weight: 700;
+            margin-bottom: -30px;
+            display: block;
+        }
+        .step h4 { font-size: 1.5rem; margin-bottom: 10px; color: var(--gold); }
+        .step p { font-size: 0.9rem; opacity: 0.7; }
+
+        /* --- [9] INFINITE SCROLL LOGOS --- */
+        .marquee {
+            background: var(--white);
+            padding: 40px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            border-bottom: 1px solid #eee;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: scroll 20s linear infinite;
+        }
+        .client-logo {
+            display: inline-block;
+            height: 40px;
+            margin: 0 40px;
+            opacity: 0.4;
+            filter: grayscale(100%);
+            transition: 0.3s;
+        }
+        .client-logo:hover { opacity: 1; filter: grayscale(0); }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- [10] CONTACT --- */
+        .contact-cta {
+            background: var(--navy-dark);
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .contact-card {
+            background: var(--white);
+            color: var(--navy-dark);
+            max-width: 800px;
+            margin: -50px auto 0 auto;
+            padding: 60px;
+            border-radius: var(--curve);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+            position: relative;
+            top: 50px; /* Pulls it down */
+        }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 2.8rem; }
+            .zigzag-wrapper, .zigzag-wrapper.reverse {
+                flex-direction: column;
+                margin-bottom: 80px;
+            }
+            .zigzag-content, .zigzag-wrapper.reverse .zigzag-content {
+                margin: -40px 20px 0 20px; /* Pull up, but keep side margins */
+                padding: 30px;
+                width: auto;
+            }
+            .zigzag-image img { height: 350px; }
+            .steps-container { flex-direction: column; gap: 40px; }
+            .nav-links { display: none; }
+        }
+
+        /* Animations */
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-10px);} 60% {transform: translateY(-5px);} }
+        
+        .wa-float {
+            position: fixed; bottom: 30px; right: 30px;
+            background: #25D366; color: white;
+            width: 60px; height: 60px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 30px; box-shadow: 0 10px 20px rgba(37, 211, 102, 0.4);
+            z-index: 999; animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-inner">
+            <a href="#" class="logo">AFRILEX <span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#work">Our Work</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#contact" class="nav-cta">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container hero-content">
+            <p>Visual Storytelling Excellence in East Africa</p>
+            <h1>We Don't Just Record.<br> <i>We Create Legacy.</i></h1>
+            <div style="margin-top: 40px; display: flex; gap: 20px; justify-content: center;">
+                <a href="#contact" class="btn btn-primary">Start a Project <i class="fas fa-arrow-right" style="margin-left: 10px;"></i></a>
+                <a href="#services" class="btn btn-glass">View Showreel <i class="fas fa-play" style="margin-left: 10px; font-size: 0.8rem;"></i></a>
+            </div>
+        </div>
+        <div class="scroll-indicator"><i class="fas fa-chevron-down"></i></div>
+    </header>
+
+    <section id="services" class="section-dark">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Expertise</h2>
+                <div class="line"></div>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-camera service-icon"></i>
+                    <h3>Photography</h3>
+                    <p>High-resolution corporate, event, and lifestyle imagery that captures the authentic spirit of your brand.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-film service-icon"></i>
+                    <h3>Cinematography</h3>
+                    <p>Brand films, TV commercials, and social reels produced with 4K cinema cameras and expert color grading.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-satellite-dish service-icon"></i>
+                    <h3>Livestreaming</h3>
+                    <p>Seamless multi-camera broadcasting for hybrid events, conferences, and AGMs with redundant internet bonding.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-plane-departure service-icon"></i>
+                    <h3>Aerial / Drone</h3>
+                    <p>Licensed pilots delivering breathtaking perspectives for real estate, tourism, and construction progress.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="feature-section">
+        <div class="container">
+            <div class="zigzag-wrapper">
+                <div class="zigzag-image">
+                    <img src="https://images.unsplash.com/photo-1544983057-7977a419574d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Documentary Filming in Kenya">
+                </div>
+                <div class="zigzag-content">
+                    <span class="feature-label">Documentary Production</span>
+                    <h2 class="feature-title">Stories That Move Mountains.</h2>
+                    <p class="feature-desc">We specialize in NGO and community storytelling. We treat sensitive subjects with dignity, crafting long-form narratives that drive awareness, funding, and empathy across borders.</p>
+                    <div class="feature-tags">
+                        <span class="tag">NGO Stories</span>
+                        <span class="tag">Impact Reports</span>
+                        <span class="tag">CSR Projects</span>
+                    </div>
+                    <a href="#" class="text-orange" style="font-weight: 700; border-bottom: 2px solid var(--orange);">See Impact Stories</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="feature-section" style="background-color: #fff;">
+        <div class="container">
+            <div class="zigzag-wrapper reverse">
+                <div class="zigzag-image">
+                    <img src="https://images.unsplash.com/photo-1535016120720-40c6874c3b13?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Commercial Set">
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                </div>
+                <div class="zigzag-content">
+                    <span class="feature-label">Commercial & Brand</span>
+                    <h2 class="feature-title">Motion That Means Business.</h2>
+                    <p class="feature-desc">From 15-second social media stingers to full-scale TV commercials. We handle the entire pipeline: scripting, casting, shooting, and post-production to ensure your brand stands out in a crowded market.</p>
+                    <div class="feature-tags">
+                        <span class="tag">TV Commercials</span>
+                        <span class="tag">Social Reels</span>
+                        <span class="tag">Product Reveals</span>
+                    </div>
+                    <a href="#" class="text-orange" style="font-weight: 700; border-bottom: 2px solid var(--orange);">Watch Showreel</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="process-strip">
+        <div class="pattern-overlay"></div>
+        <div class="container">
+            <div class="section-header">
+                <h2 style="color: white;">The Workflow</h2>
+                <div class="line"></div>
+            </div>
+            <div class="steps-container">
+                <div class="step">
+                    <span class="step-num">01</span>
+                    <h4>Discovery</h4>
+                    <p>We analyze your goals and audience.</p>
+                </div>
+                <div class="step">
+                    <span class="step-num">02</span>
+                    <h4>Capture</h4>
+                    <p>Cinematic execution on location.</p>
+                </div>
+                <div class="step">
+                    <span class="step-num">03</span>
+                    <h4>Refine</h4>
+                    <p>Edit, color grade, and sound design.</p>
+                </div>
+                <div class="step">
+                    <span class="step-num">04</span>
+                    <h4>Launch</h4>
+                    <p>Final delivery in all formats.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="marquee">
+        <div class="marquee-content">
+            <img src="https://placehold.co/150x50?text=Safaricom" class="client-logo" alt="Logo">
+            <img src="https://placehold.co/150x50?text=UN+Habitat" class="client-logo" alt="Logo">
+            <img src="https://placehold.co/150x50?text=Amref" class="client-logo" alt="Logo">
+            <img src="https://placehold.co/150x50?text=CocaCola" class="client-logo" alt="Logo">
+            <img src="https://placehold.co/150x50?text=Equity+Bank" class="client-logo" alt="Logo">
+            <img src="https://placehold.co/150x50?text=Safaricom" class="client-logo" alt="Logo">
+            <img src="https://placehold.co/150x50?text=UN+Habitat" class="client-logo" alt="Logo">
+            <img src="https://placehold.co/150x50?text=Amref" class="client-logo" alt="Logo">
+            <img src="https://placehold.co/150x50?text=CocaCola" class="client-logo" alt="Logo">
+            <img src="https://placehold.co/150x50?text=Equity+Bank" class="client-logo" alt="Logo">
+        </div>
+    </div>
+
+    <section id="contact" class="contact-cta">
+        <div class="container">
+            <h2>Ready to tell your story?</h2>
+            <p style="color: rgba(255,255,255,0.7);">From Nairobi to the world. Let's create something iconic.</p>
+            
+            <div class="contact-card">
+                <div style="display: flex; flex-wrap: wrap; gap: 40px; text-align: left;">
+                    <div style="flex: 1; min-width: 250px;">
+                        <h3 style="margin-bottom: 20px;">Contact Us</h3>
+                        <p style="margin-bottom: 10px;"><i class="fas fa-phone text-orange"></i> +254 700 000 000</p>
+                        <p style="margin-bottom: 10px;"><i class="fas fa-envelope text-orange"></i> hello@afrilex.co.ke</p>
+                        <p><i class="fas fa-map-marker-alt text-orange"></i> Westlands, Nairobi</p>
+                    </div>
+                    <div style="flex: 1.5; min-width: 300px;">
+                        <form style="display: flex; flex-direction: column; gap: 15px;">
+                            <input type="text" placeholder="Your Name" style="padding: 15px; border: 1px solid #ddd; border-radius: 5px; font-family: inherit;">
+                            <input type="email" placeholder="Email Address" style="padding: 15px; border: 1px solid #ddd; border-radius: 5px; font-family: inherit;">
+                            <button class="btn btn-primary" style="justify-content: center; width: 100%;">Request Quote</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div style="height: 100px; background: var(--sand);"></div>
+
+    <a href="#" class="wa-float"><i class="fab fa-whatsapp"></i></a>
+
+</body>
+</html>

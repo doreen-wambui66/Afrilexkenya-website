@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Afrilex Kenya</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+    /* =========================================
+       1. VARIABLES & GLOBAL RESET
+       ========================================= */
+    :root {
+        --primary: #541E35; /* Deep Maroon */
+        --accent: #FF6700;  /* Safari Orange */
+        --gold: #FFB700;    /* Sun Gold */
+        --dark: #1a1a1a;
+        --light: #f9f9f9;
+        --white: #ffffff;
+        --shadow: 0 15px 30px rgba(0,0,0,0.08);
+        --blob-shape: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    html { scroll-behavior: smooth; }
+    
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: var(--white);
+        color: var(--dark);
+        overflow-x: hidden;
+        line-height: 1.6;
+        /* Subtle texture background */
+        background-image: radial-gradient(#e5e5e5 1px, transparent 1px);
+        background-size: 30px 30px;
+    }
+
+    h1, h2, h3 { font-weight: 700; line-height: 1.2; color: var(--primary); }
+    a { text-decoration: none; transition: 0.3s; color: inherit; }
+    ul { list-style: none; }
+
+    /* Handwritten Font Style */
+    .handwritten {
+        font-family: 'Caveat', cursive;
+        color: var(--accent);
+        font-size: 1.5em;
+        display: block;
+        margin-bottom: -10px;
+        transform: rotate(-3deg);
+    }
+
+    /* =========================================
+       2. NAVIGATION BAR (DESKTOP)
+       ========================================= */
+    
+    /* Top Bar (Socials & Info) */
+    .top-bar {
+        background: var(--primary);
+        color: white;
+        padding: 8px 5%;
+        font-size: 0.85rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .top-socials a { color: var(--gold); margin-left: 15px; font-size: 1.1rem; }
+
+    /* Main Navbar Container */
+    .navbar {
+        padding: 15px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px); /* Glass Effect */
+        -webkit-backdrop-filter: blur(10px);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    /* Logo Styling */
+    .logo { 
+        display: flex; align-items: center; gap: 10px;
+        text-decoration: none; font-size: 1.8rem; font-weight: 800;
+        color: var(--primary); 
+    }
+    .logo span { color: var(--accent); }
+    .logo-icon { color: var(--gold); font-size: 1.2em; }
+
+    /* Nav Links & Hover Effects */
+    .nav-links { display: flex; gap: 30px; align-items: center; }
+    
+    .nav-link { 
+        font-weight: 600; font-size: 0.95rem; position: relative; 
+        display: inline-block; color: var(--primary);
+    }
+    
+    /* Brush Stroke Hover Animation */
+    .nav-link::before {
+        content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 8px;
+        background: var(--gold); opacity: 0; z-index: -1;
+        transform: skewX(-20deg) rotate(-2deg); transition: 0.3s; border-radius: 5px;
+    }
+    .nav-link:hover::before { opacity: 0.6; bottom: 5px; }
+
+    /* Dropdown (Desktop) */
+    .dropdown { position: relative; }
+    .dropdown-menu {
+        position: absolute; top: 100%; left: 0;
+        background: white; min-width: 200px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        border-radius: 10px; padding: 10px 0;
+        opacity: 0; visibility: hidden; transform: translateY(10px);
+        transition: 0.3s ease; border-top: 4px solid var(--accent);
+    }
+    .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    
+    .dropdown-menu li a {
+        display: block; padding: 10px 20px; font-size: 0.9rem; font-weight: 500;
+    }
+    .dropdown-menu li a:hover { background: var(--light); color: var(--primary); padding-left: 25px; }
+
+    /* Login Button */
+    .btn-login {
+        background: var(--primary); color: white; padding: 10px 24px;
+        border-radius: 30px 0 30px 0; font-weight: 600; box-shadow: 4px 4px 0px var(--gold);
+        transition: 0.3s;
+    }
+    .btn-login:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--gold); }
+
+    /* Hamburger Icon (Hidden on Desktop) */
+    .hamburger { display: none; font-size: 1.8rem; color: var(--primary); cursor: pointer; }
+
+
+    /* =========================================
+       3. MOBILE RESPONSIVENESS (CONSOLIDATED)
+       ========================================= */
+    @media (max-width: 900px) {
+        .top-bar { display: none; } /* Hide Top Bar on Tablets/Mobile */
+        
+        /* Activate Hamburger */
+        .hamburger { display: block; z-index: 1001; }
+        
+        /* Sliding Menu Drawer */
+        .nav-links {
+            position: fixed; /* Fixed to cover screen */
+            top: 0; right: -100%; /* Hidden off-screen */
+            width: 80%; max-width: 300px; height: 100vh;
+            background: white;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+            padding: 80px 20px 20px 20px;
+            box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+            transition: 0.4s ease-in-out;
+            z-index: 999;
+            overflow-y: auto; /* Allow scrolling if menu is tall */
+        }
+
+        /* Active State (Slide In) - Add class 'active' via JS */
+        .nav-links.active { right: 0; }
+
+        .nav-links li { width: 100%; border-bottom: 1px solid #f0f0f0; margin-bottom: 10px;}
+        .nav-link { display: block; padding: 10px 0; width: 100%; font-size: 1rem; }
+        .nav-link::before { display: none; } /* Remove hover effect on mobile */
+
+        /* Mobile Dropdown Logic */
+        .dropdown-menu {
+            position: static; /* Pushes content down accordion-style */
+            display: none;    /* Hidden by default */
+            opacity: 1; visibility: visible; transform: none;
+            box-shadow: none; background: #f8f9fa;
+            width: 100%; padding-left: 20px; border-top: none;
+            border-left: 3px solid var(--accent);
+        }
+
+        /* IMPORTANT: On mobile, hover is tricky. 
+           Either use JS to toggle a class, or keep hover for simple tap support */
+        .dropdown:hover .dropdown-menu,
+        .dropdown.active .dropdown-menu { 
+            display: block; 
+            margin-bottom: 15px;
+        }
+
+        /* Login Button Mobile */
+        .btn-login {
+            margin: 20px 0; display: block; width: 100%;
+            text-align: center; border-radius: 50px;
+        }
+
+        /* Mobile Hero Adjustments */
+        .hero { flex-direction: column-reverse; text-align: center; padding-top: 40px; }
+        .hero-btns { justify-content: center; }
+        .hero h1 { font-size: 2.5rem; }
+        
+        /* Mobile Feature Adjustments */
+        .safari-container { flex-direction: column; gap: 40px;}
+        .safari-grid-col { grid-template-columns: 1fr; width: 100%; }
+        .academy-wrapper { flex-direction: column-reverse; }
+        .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+        .newsletter-form { flex-direction: column; gap: 10px; }
+        .newsletter-form input, .newsletter-form button { width: 100%; border-radius: 50px; }
+    }
+
+
+    /* =========================================
+       4. HERO SECTION
+       ========================================= */
+    .hero {
+        padding: 80px 5%; min-height: 50vh;
+        display: flex; align-items: center; justify-content: space-between;
+        position: relative; overflow: hidden;
+    }
+    
+    /* Animated Blobs */
+    .bg-blob {
+        position: absolute; width: 600px; height: 600px;
+        background: linear-gradient(45deg, rgba(255, 103, 0, 0.1), rgba(255, 183, 0, 0.1));
+        border-radius: var(--blob-shape);
+        z-index: -1; animation: floatBlob 10s infinite alternate;
+    }
+    .blob-1 { top: -100px; right: -100px; }
+    .blob-2 { bottom: -100px; left: -100px; background: rgba(84, 30, 53, 0.05); }
+
+    .hero-text { flex: 1; max-width: 600px; z-index: 2; }
+    .hero h1 { font-size: 3.5rem; margin-bottom: 20px; line-height: 1.1; }
+    
+    /* Highlight Effect on Text */
+    .hero h1 span {
+        background: linear-gradient(120deg, transparent 0%, transparent 60%, var(--gold) 60%);
+        background-size: 100% 40%; background-repeat: no-repeat; background-position: 0 90%;
+    }
+    
+    .hero-btns { display: flex; gap: 20px; margin-top: 30px; align-items: center; }
+    
+    .btn-primary {
+        padding: 16px 40px; background: var(--accent); color: white;
+        border-radius: 50px; font-weight: 700; box-shadow: 0 10px 20px rgba(255, 103, 0, 0.3);
+        display: flex; align-items: center; gap: 10px;
+    }
+    .btn-primary:hover { transform: translateY(-3px); background: var(--primary); }
+    
+    /* Pulse Play Button */
+    .play-btn-wrapper { display: flex; align-items: center; gap: 15px; cursor: pointer; }
+    .play-btn {
+        width: 50px; height: 50px; border-radius: 50%; background: white;
+        border: 2px solid var(--primary); color: var(--accent);
+        display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+        position: relative;
+    }
+    .play-btn::after {
+        content: ''; position: absolute; width: 100%; height: 100%; border-radius: 50%;
+        border: 2px solid var(--accent); animation: pulse 2s infinite;
+    }
+
+    .hero-img-container { flex: 1; position: relative; display: flex; justify-content: center; }
+    .hero-img {
+        width: 90%; max-width: 500px; border-radius: var(--blob-shape);
+        box-shadow: 20px 20px 0px rgba(84, 30, 53, 0.1);
+        animation: floatImg 6s ease-in-out infinite; z-index: 2;
+    }
+    .deco-circle {
+        position: absolute; width: 80px; height: 80px; background: var(--gold);
+        border-radius: 50%; top: 10%; right: 10%; z-index: 1; opacity: 0.8;
+    }
+    .deco-dots {
+        position: absolute; bottom: 0; left: 10%; color: var(--accent);
+        font-size: 3rem; line-height: 0.5; z-index: 3;
+    }
+
+
+    /* =========================================
+       5. FEATURE SECTIONS (Academy & Safari)
+       ========================================= */
+    
+    /* ACADEMY SECTION */
+    .academy-section {
+        background: var(--primary); color: white;
+        padding: 100px 5%; position: relative; overflow: hidden;
+        background-image: linear-gradient(rgba(84, 30, 53, 0.95), rgba(84, 30, 53, 0.95)), url('https://www.transparenttextures.com/patterns/shattered-island.png');
+    }
+    .academy-wrapper {
+        max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 60px; z-index: 2; position: relative;
+    }
+    .academy-img-box { flex: 1; position: relative; }
+    .academy-img-box img {
+        width: 100%; border-radius: 20px;
+        box-shadow: -20px 20px 0 var(--gold);
+        transition: 0.4s; border: 2px solid rgba(255,255,255,0.1);
+    }
+    .academy-img-box:hover img { transform: translateY(-10px) scale(1.02); box-shadow: -10px 10px 0 var(--accent); }
+
+    /* SAFARI SECTION */
+    .safari-section {
+        padding: 100px 5%;
+        background: url('https://images.unsplash.com/photo-1516426122078-c23e76319801?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+        background-attachment: fixed; position: relative;
+        min-height: 70vh; display: flex; align-items: center; overflow: hidden;
+    }
+    /* Disable Parallax on Mobile for Performance */
+    @media (max-width: 900px) { .safari-section { background-attachment: scroll; } }
+
+    .safari-section::before {
+        content: ''; position: absolute; top:0; left:0; width:100%; height:100%;
+        background: linear-gradient(to right, rgba(0,0,0,0.9) 20%, rgba(0,0,0,0.6) 60%, rgba(0,0,0,0.2) 100%);
+        z-index: 1;
+    }
+    .safari-container { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; display: flex; gap: 60px; align-items: center; }
+    
+    .safari-text-col { flex: 1; color: white; }
+    .safari-heading { font-size: 3.5rem; line-height: 1.1; margin: 15px 0 25px; font-weight: 800; }
+    .safari-heading span { color: var(--gold); }
+    .safari-desc {
+        font-size: 1.1rem; color: #ddd; line-height: 1.7; margin-bottom: 35px;
+        border-left: 4px solid var(--accent); padding-left: 20px; max-width: 500px;
+    }
+    .safari-grid-col { flex: 1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    
+    .safari-feature-card {
+        background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(15px);
+        padding: 25px; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.15);
+        transition: 0.3s ease;
+    }
+    .safari-feature-card:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-5px); border-color: var(--gold); }
+    .feature-icon { font-size: 1.8rem; color: var(--gold); margin-bottom: 15px; }
+    .feature-title { color: white; font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+    .feature-txt { color: #ccc; font-size: 0.9rem; line-height: 1.5; }
+
+
+    /* =========================================
+       6. SERVICES GRID
+       ========================================= */
+    .all-services-section { padding: 80px 5%; background: var(--light); }
+    .services-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px; max-width: 1200px; margin: 0 auto;
+    }
+    .service-item {
+        background: white; border-radius: 15px; padding: 40px 30px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05); transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative; overflow: hidden; border: 1px solid rgba(0,0,0,0.05);
+        display: flex; flex-direction: column; height: 100%;
+    }
+    .service-item:hover { background: var(--primary); transform: translateY(-10px); }
+    
+    .s-icon { font-size: 2.5rem; color: var(--accent); margin-bottom: 20px; transition: 0.3s; }
+    .service-item:hover .s-icon { color: var(--gold); transform: scale(1.1); }
+    
+    .s-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 10px; color: var(--primary); transition: 0.3s; }
+    .s-desc { font-size: 0.95rem; color: #666; line-height: 1.6; transition: 0.3s; }
+    .service-item:hover .s-title { color: white; }
+    .service-item:hover .s-desc { color: rgba(255,255,255,0.8); }
+    .service-item::after {
+        content: ''; position: absolute; top: -50px; right: -50px; width: 100px; height: 100px;
+        background: var(--light); border-radius: 50%; opacity: 0.5; transition: 0.5s;
+    }
+    .service-item:hover::after { background: var(--gold); opacity: 0.2; transform: scale(3); }
+
+    /* =========================================
+       7. FOOTER
+       ========================================= */
+    footer {
+        background: linear-gradient(to bottom, #541E35, #3a0f20);
+        color: #e0e0e0; padding: 100px 5% 20px; position: relative;
+        font-size: 0.95rem; overflow: hidden;
+    }
+    footer::before {
+        content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+        background-size: 30px 30px; opacity: 0.3; pointer-events: none;
+    }
+    .footer-wave {
+        position: absolute; top: -2px; left: 0; width: 100%; line-height: 0;
+        transform: rotate(180deg);
+    }
+    .footer-wave svg { display: block; width: 100%; height: 60px; }
+    .footer-wave path { fill: #ffffff; } /* Match section above footer */
+
+    .footer-grid {
+        display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+        gap: 50px; margin-bottom: 60px; position: relative; z-index: 2;
+    }
+    .footer-logo { font-size: 2rem; color: white; font-weight: 800; margin-bottom: 20px; display: inline-block; }
+    .footer-socials { display: flex; gap: 15px; }
+    .footer-socials a {
+        width: 40px; height: 40px; background: rgba(255,255,255,0.1);
+        border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        color: var(--gold); transition: 0.3s;
+    }
+    .footer-socials a:hover { background: var(--accent); color: white; transform: translateY(-3px); }
+
+    .footer-col h4 { color: var(--gold); font-size: 1.2rem; margin-bottom: 25px; font-weight: 700; letter-spacing: 1px; }
+    .footer-links li { margin-bottom: 12px; }
+    .footer-links a { color: #ccc; display: flex; align-items: center; gap: 8px; transition: 0.3s; }
+    .footer-links a:hover { color: var(--accent); padding-left: 8px; }
+    .footer-links a::before {
+        content: '\f054'; font-family: "Font Awesome 6 Free"; font-weight: 900;
+        font-size: 0.7em; opacity: 0; transition: 0.3s;
+    }
+    .footer-links a:hover::before { opacity: 1; }
+    
+    .newsletter-form { position: relative; margin-top: 20px; display: flex; }
+    .newsletter-form input {
+        width: 100%; padding: 15px 20px; border: none;
+        border-radius: 30px 0 0 30px; outline: none; font-family: 'Poppins', sans-serif;
+    }
+    .newsletter-form button {
+        background: var(--accent); color: white; border: none; padding: 0 25px;
+        border-radius: 0 30px 30px 0; cursor: pointer; font-weight: 600; transition: 0.3s;
+    }
+    .newsletter-form button:hover { background: var(--gold); color: var(--primary); }
+    
+    .copyright {
+        text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1);
+        font-size: 0.85rem; color: rgba(255,255,255,0.5); position: relative; z-index: 2;
+    }
+
+
+    /* =========================================
+       8. FLOATING WIDGETS
+       ========================================= */
+    .float-widget {
+        position: fixed; width: 60px; height: 60px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 28px; color: white; z-index: 999;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2); transition: 0.3s; cursor: pointer;
+    }
+    .wa-float { bottom: 30px; right: 30px; background: #25D366; }
+    .chat-float { bottom: 30px; left: 30px; background: var(--primary); border: 2px solid var(--gold); }
+    .float-widget:hover { transform: scale(1.1) rotate(10deg); }
+
+
+    /* =========================================
+       9. ANIMATIONS
+       ========================================= */
+    @keyframes floatBlob { 
+        0% { transform: translate(0, 0) scale(1); } 
+        100% { transform: translate(20px, 40px) scale(1.1); } 
+    }
+    @keyframes floatImg { 
+        0% { transform: translateY(0); } 
+        50% { transform: translateY(-20px); } 
+        100% { transform: translateY(0); } 
+    }
+    @keyframes pulse { 
+        0% { transform: scale(1); opacity: 1; } 
+        100% { transform: scale(1.5); opacity: 0; } 
+    }
+</style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div>
+            <i class="fas fa-envelope"></i> info@afrilexkenya.com &nbsp;|&nbsp; 
+            <i class="fas fa-phone"></i> +254 724 025 281
+        </div>
+        <div class="top-socials">
+            <a href="https://www.facebook.com/profile.php?id=100054389925488" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://x.com/AfrilexKenya" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.linkedin.com/in/alex-ndonga-261189358/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.instagram.com/afrilex_kenya/" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="" style="height: 40px; margin-right: 10px;"> Afrilex<span>Kenya</span>
+    </a>
+    
+    <div class="hamburger" onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        
+        <li class="dropdown" onclick="toggleDropdown(this)">
+            <a href="javascript:void(0)" class="nav-link">
+                Services <i class="fas fa-chevron-down" style="font-size: 0.7em;"></i>
+            </a>
+            <ul class="dropdown-menu">
+    <li><a href="media-production.html">Media Production</a></li>
+    <li><a href="digital-marketing.html">Digital Marketing</a></li>
+
+</ul>
+
+        </li>
+
+        <li><a href="academy.html" class="nav-link">Academy</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+        <li><a href="getquote.html" class="btn-login"><i class="fas fa-user-lock"></i> Get Quote</a></li>
+    </ul>
+</nav>
+    <section class="hero">
+        <div class="bg-blob blob-1"></div>
+        <div class="bg-blob blob-2"></div>
+        
+        <div class="hero-text">
+            <span class="handwritten">Every Shot A Masterpiece...</span>
+            <h1>We are the <br><span>Creative Pulse</span> of East Africa</h1>
+            <p style="color: #666; font-size: 1.1rem; margin-bottom: 30px;">
+                From cinematic drone shots to custom coded websites. Afrilex is your one-stop powerhouse for Media, Technology, and Adventure.
+            </p>
+            <div class="hero-btns">
+                <a href="contact.html" class="btn-primary">Book a Session <i class="fas fa-arrow-right"></i></a>
+                <div class="play-btn-wrapper">
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <span style="font-weight: 600; color: var(--primary);">View Showreel</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-img-container">
+            <div class="deco-circle"></div>
+            <div class="deco-dots">.....</div>
+            <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Creative Photography" class="hero-img">
+        </div>
+    </section>
+
+<section id="academy" class="academy-section">
+    <div class="academy-wrapper">
+        <div class="academy-img-box">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Afrilex Academy">
+        </div>
+        <div class="feature-text" style="flex: 1;">
+            <span class="handwritten" style="color:var(--gold); opacity:1;">Master Your Craft</span>
+            <h2 style="color: white; font-size: 2.8rem; margin-bottom: 20px;">Afrilex Academy</h2>
+            <p style="margin-bottom:30px; font-size:1.1rem; opacity:0.9;">
+                Theory is good, but practice is better. Join the next generation of East African creatives with our hands-on curriculum. We take you from "beginner" to "job-ready" in weeks.
+            </p>
+            <ul style="margin-bottom: 30px; opacity: 0.9;">
+                <li style="margin-bottom: 10px;"><i class="fas fa-check-circle" style="color:var(--gold); margin-right:10px;"></i> Industry Standard Equipment</li>
+                <li style="margin-bottom: 10px;"><i class="fas fa-check-circle" style="color:var(--gold); margin-right:10px;"></i> Real Client Projects</li>
+                <li style="margin-bottom: 10px;"><i class="fas fa-check-circle" style="color:var(--gold); margin-right:10px;"></i> Certification upon completion</li>
+            </ul>
+            <a href="academy.html" class="btn-primary" style="background: white; color: var(--primary);">View Courses</a>
+        </div>
+    </div>
+</section>
+
+<section id="safaris" class="safari-section">
+    <div class="safari-container">
+        
+        <div class="safari-text-col">
+            <span class="handwritten" style="color: var(--gold); font-size: 1.8em;">Beyond the Snapshot</span>
+            <h2 class="safari-heading">Capture the <br><span>Untamed World.</span></h2>
+            <p class="safari-desc">
+                Standard tours watch the wildlife; we position you to create art. Our itineraries are built around "Golden Hour" light, animal behavior, and getting the shot that defines your portfolio.
+            </p>
+            <div class="safari-btns">
+                <a href="safaris.html" class="btn-primary">View Expeditions</a>
+                <a href="#" style="color: white; display: flex; align-items: center; gap: 10px; font-weight: 600;">
+                    <i class="far fa-play-circle" style="font-size: 1.5rem; color: var(--gold);"></i> Watch Showreel
+                </a>
+            </div>
+        </div>
+
+        <div class="safari-grid-col">
+            <div class="safari-feature-card">
+                <i class="fas fa-truck-monster feature-icon"></i>
+                <h3 class="feature-title">Media-Ready Rigs</h3>
+                <p class="feature-txt">Custom 4x4s with open sides, low-angle doors, bean bag mounts, and charging stations.</p>
+            </div>
+            <div class="safari-feature-card">
+                <i class="fas fa-map-marked-alt feature-icon"></i>
+                <h3 class="feature-title">Creator Guides</h3>
+                <p class="feature-txt">Drivers trained in composition and lighting, anticipating animal movement for the perfect angle.</p>
+            </div>
+            <div class="safari-feature-card">
+                <i class="fas fa-camera feature-icon"></i>
+                <h3 class="feature-title">Gear Support</h3>
+                <p class="feature-txt">Access to rental pro bodies and long lenses if you don't want to travel with heavy gear.</p>
+            </div>
+            <div class="safari-feature-card">
+                <i class="fas fa-campground feature-icon"></i>
+                <h3 class="feature-title">Luxury Basecamps</h3>
+                <p class="feature-txt">Premium accommodation with high-speed WiFi for evening editing and file backups.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+<section id="more-services" class="all-services-section">
+    <div class="section-header">
+        <span class="handwritten">Everything we do</span>
+        <h2>Our Full Capabilities</h2>
+        <p style="color:#666;">A complete suite of media and tech solutions under one roof.</p>
+    </div>
+
+    <div class="services-grid">
+        
+        <div class="service-item">
+            <i class="fas fa-camera-retro s-icon"></i>
+            <h3 class="s-title">Photography</h3>
+            <p class="s-desc">Commercial, fashion, corporate, and event photography captured with high-resolution full-frame cameras.</p>
+        </div>
+
+        <div class="service-item">
+            <i class="fas fa-video s-icon"></i>
+            <h3 class="s-title">Videography</h3>
+            <p class="s-desc">Cinematic storytelling, music videos, and event coverage filmed in 4K with professional stabilization.</p>
+        </div>
+
+        <div class="service-item">
+            <i class="fas fa-broadcast-tower s-icon"></i>
+            <h3 class="s-title">Livestreaming</h3>
+            <p class="s-desc">Multi-camera setups for hybrid events, conferences, and weddings, streamed directly to YouTube or Facebook.</p>
+        </div>
+
+        <div class="service-item">
+            <i class="fas fa-plane s-icon"></i>
+            <h3 class="s-title">Drone Coverage</h3>
+            <p class="s-desc">Licensed aerial surveys, real estate mapping, and breathtaking overhead cinematic shots.</p>
+        </div>
+
+        <div class="service-item">
+            <i class="fas fa-film s-icon"></i>
+            <h3 class="s-title">Documentary Production</h3>
+            <p class="s-desc">Long-form narrative storytelling for NGOs and organizations that need to share their impact with the world.</p>
+        </div>
+
+        <div class="service-item">
+            <i class="fas fa-palette s-icon"></i>
+            <h3 class="s-title">Printing & Design</h3>
+            <p class="s-desc">From logo creation to large format printing, banners, business cards, and corporate merchandise.</p>
+        </div>
+
+        <div class="service-item">
+            <i class="fas fa-code s-icon"></i>
+            <h3 class="s-title">Web Design & Hosting</h3>
+            <p class="s-desc">Custom-coded, fast, and SEO-optimized websites with reliable hosting and business email setup.</p>
+        </div>
+
+        <div class="service-item">
+            <i class="fas fa-ad s-icon"></i>
+            <h3 class="s-title">Commercial & Promo</h3>
+            <p class="s-desc">High-energy TV commercials and social media promotional videos designed to convert viewers into customers.</p>
+        </div>
+
+        <div class="service-item">
+            <i class="fas fa-bullhorn s-icon"></i>
+            <h3 class="s-title">Digital Marketing</h3>
+            <p class="s-desc">Data-driven social media management, SEO, and paid ad campaigns to grow your brand's online presence.</p>
+        </div>
+
+        <div class="service-item">
+            <i class="fas fa-binoculars s-icon"></i>
+            <h3 class="s-title">Safaris</h3>
+            <p class="s-desc">Curated travel experiences for photographers and adventure seekers in Kenya's top national parks.</p>
+        </div>
+
+        <div class="service-item">
+            <i class="fas fa-graduation-cap s-icon"></i>
+            <h3 class="s-title">Afrilex Academy</h3>
+            <p class="s-desc">Vocational training in media arts. Learn, practice, and intern with industry professionals.</p>
+        </div>
+
+    </div>
+</section>
+<footer>
+    <div class="footer-wave">
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+            <path d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"></path>
+        </svg>
+    </div>
+
+    <div class="footer-grid">
+        <div class="footer-col">
+            <a href="index.html" class="footer-logo">Afrilex<span>Kenya</span></a>
+            <p class="footer-desc">Bridging the gap between creativity, technology, and adventure. We turn moments into memories and ideas into digital reality.</p>
+            <div class="top-socials">
+            <a href="https://www.facebook.com/profile.php?id=100054389925488" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://x.com/AfrilexKenya" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.linkedin.com/in/alex-ndonga-261189358/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.instagram.com/afrilex_kenya/" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>EXPLORE</h4>
+            <ul class="footer-links">
+                <li><a href="services.html">Our Services</a></li>
+                <li><a href="academy.html">Afrilex Academy</a></li>
+                <li><a href="safaris.html">Photography Safaris</a></li>
+                <li><a href="contact.html">Get in Touch</a></li>
+                <li><a href="#">Client Portal</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>CONTACT</h4>
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Westlands, Nairobi<br>Kenya</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span>+254 724 025 281<br>+254 759 271 973</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>info@afrilexkenya.com
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>NEWSLETTER</h4>
+            <p style="opacity:0.8; margin-bottom:15px;">Subscribe for photography tips, safari discounts, and tech news.</p>
+            <form action="#" class="newsletter-form">
+                <input type="email" placeholder="Your Email Address" required>
+                <button type="submit"><i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <div class="copyright">
+        &copy; 2025 Afrilex Kenya.
+    </div>
+</footer>
+
+    <a href="https://wa.me/254724025281" class="float-widget wa-float" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <div class="float-widget chat-float" title="AI Chatbot"><i class="fas fa-robot"></i></div>
+
+    <script>
+    // 1. Toggle the Main Mobile Menu
+    function toggleMenu() {
+        const navLinks = document.querySelector('.nav-links');
+        navLinks.classList.toggle('active');
+    }
+
+    // 2. Toggle the Dropdown on Mobile
+    function toggleDropdown(element) {
+        // Only allow this toggle if the screen is mobile sized (less than 900px)
+        if (window.innerWidth <= 900) {
+            // Toggle the 'active' class on the clicked LI
+            element.classList.toggle('active');
+            
+            // Optional: Close other dropdowns if you had multiple
+            // (Not strictly necessary if you only have one dropdown)
+        }
+    }
+</script>
+</body>
+</html>
